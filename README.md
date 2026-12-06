@@ -1,22 +1,17 @@
-# Mn migration at CoCrFeMnNi solidification interfaces
+# Liquid short-range order and selective Mn rejection at advancing CoCrFeMnNi solidification fronts
 
-Data and code accompanying **Mn migration and liquid-side enrichment at CoCrFeMnNi solidification interfaces**, submitted to *Computational Materials Science*.
+Data and code accompanying **Liquid short-range order and selective Mn rejection at advancing CoCrFeMnNi solidification fronts**, submitted to *Journal of Alloys and Compounds*.
 
-## Download and reproduce
+## Repository contents
 
-Download [Data_and_Code.zip](Data_and_Code.zip) for the complete 5.04 MB supplementary package containing 100 scientific files. The ZIP checksum is provided in [SHA256SUMS.txt](SHA256SUMS.txt). The archive is identical to the supplementary data and code supplied with the manuscript.
+| Component | Path | Description |
+|---|---|---|
+| Core simulation, EPMA & interface analysis | [Data_and_Code.zip](Data_and_Code.zip) ([SHA256SUMS.txt](SHA256SUMS.txt)) | Raw EPMA count maps (6 fields) and processing scripts; LAMMPS two-phase preparation and solidification inputs for 3 independent 576,000-atom replicas; 2NN-MEAM potential files; interface migration, composition, regional SRO, and illustrative trajectory analysis code |
+| Event-conditioned analysis code | [event_conditioned_analysis/](event_conditioned_analysis/) | C++ event-conditioned Mn attachment and neighbour-shell analysis (`mn_event_conditioned.cpp`), ensemble aggregation script (`aggregate.py`), unit tests, and documentation (`ANALYSIS_README.md`) |
+| Aggregated result tables (Figs. 5 and 8) | [aggregated_results/](aggregated_results/) | Replica-level and ensemble-averaged Mn attachment outcome tables, element-resolved crossing/capture/residence summaries (`production_event_summary.csv`), and event-conditioned Warren–Cowley neighbour contrast tables (`mn_neighbor_contrasts_ensemble.csv`) |
 
-After extracting the archive, follow `Data_and_Code/README.md`. It lists the software requirements, calculation sequence and correspondence to the manuscript figures and tables.
-
-| Component | Files supplied |
-|---|---|
-| EPMA | Raw maps and acquisition metadata for six fields, field numbering and processing and plotting scripts |
-| MD simulation | Alloy construction program, LAMMPS preparation and solidification inputs, random seeds and parameter sets for three independent replicas |
-| Interatomic potential | The MEAM parameter files used in the simulations and their source references |
-| MD analysis | Programs for interface migration, local composition, regional chemical order and individual Mn paths |
-
-Full MD trajectories, restart files and job logs are not distributed. The supplied inputs generate the trajectories needed by the analysis programs. Individual atomic paths may vary with the LAMMPS build, parallel decomposition and floating-point arithmetic; the three replicas are the statistical units.
+Full 4.02 ns production trajectories (approximately 115 GB in total) are archived offline and are available from the corresponding author (`houyuan@imust.edu.cn`) on reasonable request. The supplied LAMMPS inputs and random seeds reproduce the trajectory ensemble used by the analysis programs; the three independently prepared replicas are the statistical units.
 
 ## Potential provenance
 
-The third-party parameter files and their SHA-256 values are documented in `Data_and_Code/MD/potentials/README.md` in the archive. The [NIST Interatomic Potentials Repository entry](https://www.ctcms.nist.gov/potentials/entry/2018--Choi-W-M-Jo-Y-H-Sohn-S-S-et-al--Co-Ni-Cr-Fe-Mn/) provides the corresponding potential and original literature. No additional license is granted for the third-party files.
+The third-party 2NN-MEAM parameter files (`library.meam`, `CoNiCrFeMn.meam`) and their SHA-256 checksums are documented in `Data_and_Code/MD/potentials/README.md` inside `Data_and_Code.zip`, corresponding to the [NIST Interatomic Potentials Repository entry](https://www.ctcms.nist.gov/potentials/entry/2018--Choi-W-M-Jo-Y-H-Sohn-S-S-et-al--Co-Ni-Cr-Fe-Mn/). No additional license is granted for the third-party files.
