@@ -1,0 +1,6 @@
+claim_id,evidence_role,status,claim_boundary,artifact
+MD-MN-EVENT-01,CALCULATED,AVAILABLE,Mn solid-attempt fate distributions; replica is the independent unit,mn_outcome_by_replica.csv;mn_outcome_ensemble.csv
+MD-MN-LOCAL-02,CALCULATED,AVAILABLE,Event-conditioned Mn-X neighbor enrichment and Warren-Cowley alpha; associative evidence only,mn_event_conditioned_neighbors_by_replica.csv;mn_event_conditioned_neighbors_ensemble.csv;mn_neighbor_contrasts_ensemble.csv
+MD-MN-ORDER-03,CALCULATED,AVAILABLE,PTM/CNA/q4/q6 evolution conditioned on Mn attempt outcome,mn_structure_by_replica.csv;mn_structure_ensemble.csv
+MD-MN-CAUSE-04,PENDING,NOT_ESTABLISHED,A causal Mn-X incorporation barrier is not proven by observational MD conditioning alone,requires preregistered perturbation or sensitivity study
+EPMA-MD-DIRECTION-05,PENDING,OUTSIDE_THIS_PACKAGE,"EPMA and MD may be compared only by segregation direction/ranking, not numerical equality",paper integration step
